@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HEARTTAPE — offline tape render</title>
+<style>
+  body { background:#141210; color:#f2e6cf; font:14px/1.5 ui-monospace, monospace; padding:24px; }
+  #log { white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<pre id="log">HEARTTAPE render page ready.</pre>
+<script type="module">
+import { renderTakeOffline, audioBufferToWav, buildScore, makeCurves } from './audio.js';
+
+function blobToBase64(blob) {
+  return new Promise((resolve) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.readAsDataURL(blob);
+  });
+}
+
+window.hearttapeRender = async (session) => {
+  const buf = await renderTakeOffline(session);
+  const wav = audioBufferToWav(buf);
+  const audioB64 = await blobToBase64(wav);
+  const score = buildScore(session);
+  return { sampleRate: buf.sampleRate, seconds: buf.duration, events: score.events.length, audioB64, pcmLen: buf.length };
+};
+window.hearttapeReady = true;
+document.getElementById('log').textContent = 'HEARTTAPE render page ready (module loaded).';
+</script>
+</body>
+</html>

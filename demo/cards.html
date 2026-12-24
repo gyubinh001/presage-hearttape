@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HEARTTAPE — card</title>
+<style>
+  :root { --bg:#0e0c0b; --cream:#f3e7cd; --dim:#8f8270; --amber:#f0b25a; --teal:#58c9a9; --red:#e5484d; --line:#2d2620; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body { background: radial-gradient(900px 600px at 50% -5%, #1d1814 0%, var(--bg) 60%); color: var(--cream);
+         font-family: ui-monospace, "DejaVu Sans Mono", monospace; padding: 56px 72px; display: flex; flex-direction: column; }
+  .kicker { font-size: 14px; letter-spacing: .3em; color: var(--dim); }
+  h1 { font-size: 84px; letter-spacing: .28em; margin: 26px 0 8px; font-weight: 700; }
+  .sub { font-size: 24px; color: #cdbfa5; letter-spacing: .04em; }
+  .k { color: var(--amber); font-size: 15px; letter-spacing: .22em; margin-top: 34px; }
+  .row { display: flex; gap: 16px; margin-top: 16px; }
+  .pill { border: 1px solid #3a322a; padding: 12px 16px; border-radius: 10px; font-size: 17px; background: #171310; }
+  .pill b { color: var(--amber); }
+  .foot { margin-top: auto; color: var(--dim); font-size: 15px; letter-spacing: .04em; }
+  /* proof */
+  .cols { display: flex; gap: 24px; margin-top: 18px; }
+  pre { background: #14110e; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; font-size: 14.5px; line-height: 1.55;
+        white-space: pre-wrap; margin: 0; overflow: hidden; }
+  .code { flex: 1.05; color: #d9cbb0; }
+  .code .c { color: #6f6354; } .code .kw { color: var(--amber); } .code .fn { color: var(--teal); }
+  .term { flex: 0.95; color: #b7d8c9; }
+  .term .d { color: #6f6354; } .term .hi { color: var(--amber); }
+  h2 { font-size: 28px; letter-spacing: .1em; margin: 0; font-weight: 700; }
+  /* outro */
+  ul { list-style: none; padding: 0; margin: 26px 0 0; }
+  li { font-size: 19px; line-height: 1.9; color: #d3c6ad; }
+  li b { color: var(--cream); } li span.g { color: var(--teal); }
+</style>
+</head>
+<body>
+<script>
+  const card = new URLSearchParams(location.search).get('card') || 'title';
+  const $ = (h) => h;
+  if (card === 'title') {
+    document.body.innerHTML = `
+      <div class="kicker">PRESAGE SMARTSPECTRA SDK CHALLENGE · ROUND TWO</div>
+      <h1>HEARTTAPE</h1>
+      <div class="sub">a 60-second song your heart &amp; lungs write</div>
+      <div class="k">ONE BUTTON · ONE TAKE · NO TWO TAKES ALIKE</div>
+      <div class="row">
+        <div class="pill"><b>pulse</b> → beat + bass</div>
+        <div class="pill"><b>breath</b> → pad filter</div>
+        <div class="pill"><b>HRV</b> → melody reach</div>
+        <div class="pill"><b>478 landmarks</b> → sleeve</div>
+      </div>
+      <div class="foot">Kyubin Hwang · @gyubinh001 · built with @smartspectra/node-sdk 3.5.0</div>`;
+  } else if (card === 'proof') {
+    document.body.innerHTML = `
+      <div class="kicker">THE NUMBERS ARE NOT A SCRIPT</div>
+      <h2 style="margin-top:14px">Real SmartSpectra packets → the page</h2>
+      <div class="cols">
+        <pre class="code"><span class="c">// src/server.mjs — the whole integration</span>
+<span class="kw">const</span> sdk = <span class="kw">new</span> SmartSpectraSDK({
+  apiKey,
+  requestedMetrics: [...breathingMetrics, ...cardioMetrics, ...faceMetrics],
+  enableTelemetry: <span class="kw">false</span>,
+});
+sdk.useCustomInput(FrameTransform.kNone);
+sdk.start();
+sdk.sendFrame(rgb, 640, 480, 640*3, PixelFormat.kRGB, tsUs); <span class="c">// 30 fps</span>
+sdk.on(<span class="fn">'metrics'</span>, (buf, ts) =&gt; decodeMetrics(buf));  <span class="c">// protobuf → JSON</span>
+sdk.on(<span class="fn">'validationStatus'</span>, (code, ts, hint) =&gt; …);</pre>
+        <pre class="term" id="term"></pre>
+      </div>
+      <div class="foot" id="proofFoot"></div>`;
+    window.fillProof = (d) => {
+      document.getElementById('term').textContent = d.term;
+      document.getElementById('proofFoot').textContent = d.foot;
+    };
+  } else if (card === 'outro') {
+    document.body.innerHTML = `
+      <div class="kicker">HEARTTAPE · TAKE IT FOR A SPIN</div>
+      <h2 style="margin-top:14px">Run it yourself</h2>
+      <ul>
+        <li><b>npm install &amp;&amp; npm start</b> → open <span class="g">http://127.0.0.1:5173</span> → allow camera → sit still 60 s</li>
+        <li>Code &amp; setup: <span class="g">github.com/gyubinh001/presage-hearttape</span></li>
+        <li><b>Consent:</b> camera starts only when you press ARM · frames stay on your machine · SDK telemetry off</li>
+        <li>Nothing is stored unless you press <b>take.wav / sleeve.png</b> · no diagnosis, no treatment claim</li>
+        <li>Demo footage: 60 s window from a public rPPG research clip (Kaggle: ashfakyeafi/rppg-dataset, subject_002/trial_002)</li>
+      </ul>
+      <div class="foot">Every number shown was decoded from a live SmartSpectra packet — none simulated.</div>`;
+  }
+</script>
+</body>
+</html>

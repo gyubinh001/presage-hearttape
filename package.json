@@ -1,0 +1,20 @@
+{
+  "name": "hearttape",
+  "version": "1.0.0",
+  "description": "HEARTTAPE — a 60-second song your heart and lungs write, with the Presage SmartSpectra SDK",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs --port 5173",
+    "start:video": "node src/server.mjs --port 5173 --video data/clip_ash_60_120.mp4",
+    "probe": "node scripts/probe.mjs"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0",
+    "ws": "^8.23.4"
+  }
+}

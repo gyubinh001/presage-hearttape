@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEARTTAPE — a 60-second song your heart and lungs write</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">HEARTTAPE<span class="reg">®</span></div>
+    <div class="tag">a 60-second song your heart &amp; lungs write</div>
+  </div>
+  <div class="chips">
+    <span class="chip" id="chipSource">SOURCE —</span>
+    <span class="chip">LOCAL ONLY</span>
+    <span class="chip">SDK TELEMETRY OFF</span>
+  </div>
+</header>
+
+<main>
+  <!-- 01 · SUBJECT -->
+  <section class="panel face-panel">
+    <div class="panel-label"><b>01</b> SUBJECT</div>
+    <div class="face-wrap">
+      <video id="clip" muted playsinline preload="auto"></video>
+      <video id="cam" muted playsinline></video>
+      <canvas id="faceFx" width="640" height="480"></canvas>
+      <div id="noCam" class="nocam">camera off</div>
+    </div>
+    <div id="hint" class="hint">Press <b>ARM THE TAPE</b> to begin. Nothing leaves this machine.</div>
+    <div class="how">
+      <div class="how-title">HOW IT PLAYS</div>
+      <div class="how-row"><span class="dot amber"></span><b>pulse</b> sets the beat &amp; the bass <i>cardio.pulseRate</i></div>
+      <div class="how-row"><span class="dot teal"></span><b>breath</b> opens the pad filter <i>breathing.upperTrace</i></div>
+      <div class="how-row"><span class="dot amber"></span><b>HRV</b> widens the melody steps <i>cardio.hrv</i></div>
+      <div class="how-row"><span class="dot cream"></span><b>478 landmarks</b> draw the sleeve <i>face.landmarks</i></div>
+      <div class="how-row"><span class="dot dim"></span><b>expression</b> labels the mood <i>face.expression</i></div>
+    </div>
+  </section>
+
+  <!-- 02 · TAPE DECK -->
+  <section class="panel deck">
+    <div class="panel-label"><b>02</b> TAPE DECK<span class="clock"><span id="clock">0:00</span><span class="dim"> / 1:00</span></span></div>
+    <canvas id="deck" width="720" height="296"></canvas>
+
+    <div class="readouts">
+      <div class="ro"><span class="k">PULSE</span><span class="v" id="vPulse">––</span><span class="u">bpm</span><span class="sub" id="sPulse"></span></div>
+      <div class="ro"><span class="k">BREATH</span><span class="v" id="vBreath">––</span><span class="u">/min</span><span class="sub" id="sBreath"></span></div>
+      <div class="ro"><span class="k">HRV</span><span class="v" id="vHrv">––</span><span class="u">ms</span><span class="sub" id="sHrv"></span></div>
+      <div class="ro"><span class="k">FACE</span><span class="v small" id="vMood">––</span><span class="sub" id="sMood"></span></div>
+    </div>
+
+    <canvas id="scope" width="720" height="112"></canvas>
+
+    <div class="controls">
+      <button id="btnRec" class="btn primary">● ARM THE TAPE</button>
+      <button id="btnStop" class="btn" disabled>■ STOP</button>
+      <a id="btnWav" class="btn ghost hidden" download="hearttape-take-001.wav">⬇ take.wav</a>
+      <a id="btnSleeve" class="btn ghost hidden" download="hearttape-sleeve-001.png">⬇ sleeve.png</a>
+    </div>
+  </section>
+
+  <!-- 03 · SLEEVE -->
+  <section class="panel sleeve-panel">
+    <div class="panel-label"><b>03</b> SLEEVE</div>
+    <canvas id="sleeve" width="300" height="440"></canvas>
+  </section>
+</main>
+
+<footer>
+  Camera frames are processed on this machine by the Presage SmartSpectra SDK (telemetry disabled) and never uploaded ·
+  a playful wellbeing toy, not a medical device, no diagnosis or treatment claims
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
