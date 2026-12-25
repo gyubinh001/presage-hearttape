@@ -1,6 +1,6 @@
 ---
 title: "HEARTTAPE: a 60-second song your heart and lungs write"
-published: false
+published: true
 tags: devchallenge, presagechallenge, webdev, javascript
 ---
 
@@ -211,15 +211,5 @@ Not included — the code, the recorded session JSON (`sessions/demo-take.sessio
 and the probe logs show the SDK integration end to end.
 
 ---
----
 
-<!-- ─────────────── 아래는 게시 전 메모 (포스트에 포함하지 마세요) ─────────────── -->
-
-**게시 전 체크 (규빈님용)**
-
-1. `dev.to/new`에 위 front-matter 포함 본문을 붙여넣기. 태그: `devchallenge`, `presagechallenge` (+ 선택 `webdev`, `javascript` — DEV 최대 4개).
-2. 커버 이미지(선택): `demo/screens/during-30s.png` 또는 `demo/screens/final.png` 업로드.
-3. 데모 영상: GitHub 링크 그대로 가능. (선택) YouTube에 올리면 더 보기 편함 — `demo/hearttape-demo.mp4` (1:32, 6.7MB).
-4. 발행 후 DEV 글에 좋아요(리액션)가 동점자 결정에 쓰임.
-5. 공개 저장소: https://github.com/gyubinh001/presage-hearttape
-6. 마감: 2026-12-28 16:59 KST (12/27 23:59 PT).
+**Published:** 2026-12-25 — https://dev.to/gyubinh001/hearttape-a-60-second-song-your-heart-and-lungs-write-53d8

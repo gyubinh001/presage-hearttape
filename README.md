@@ -10,6 +10,8 @@ landmarks.
 Built for the **Presage SmartSpectra SDK Challenge: Round Two**
 (`#presagechallenge`) with `@smartspectra/node-sdk` 3.5.0. One entry, solo.
 
+**Submission post:** https://dev.to/gyubinh001/hearttape-a-60-second-song-your-heart-and-lungs-write-53d8
+
 ![HEARTTAPE during a take](demo/screens/during-30s.png)
 
 > Generation-only wellness toy. Not a medical device — no diagnosis, treatment,
@@ -188,7 +190,7 @@ demo/hearttape-demo.mp4   the 92 s demo video
 demo/hearttape-take.wav   the take rendered from demo-take.session.json (62.4 s)
 demo/screens/             screenshots (also used as the DEV cover)
 demo/cards.html           title / proof / outro cards of the demo video
-docs/DEVTO_DRAFT.md       DEV submission post (template + Consent and Data Handling)
+docs/DEVTO_DRAFT.md       DEV submission post text (published post linked below)
 ```
 
 ---
